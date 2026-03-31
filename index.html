@@ -1,0 +1,21 @@
+<input type="text" id="prompt" placeholder="Descreva a imagem">
+<button onclick="gerarImagem()">Gerar</button>
+<div id="imagens"></div>
+
+<script>
+async function gerarImagem() {
+  const prompt = document.getElementById("prompt").value;
+  if (!prompt) return alert("Escreva algo!");
+
+  document.getElementById("imagens").innerHTML = "Gerando... ⏳";
+
+  const response = await fetch("/.netlify/functions/gerar-imagem", { // ou /api/gerar-imagem no Vercel
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt })
+  });
+
+  const data = await response.json();
+  document.getElementById("imagens").innerHTML = `<img src="${data.url}" width="512" />`;
+}
+</script>
